@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Regard du Destin — Tirage Voyance Privé</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0a0612;
+      color: #e8dfc8;
+      font-family: 'Lato', sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ===== ÉTOILES ANIMÉES ===== */
+    .stars-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(80,20,120,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(50,10,90,0.15) 0%, transparent 55%),
+        #0a0612;
+    }
+    .stars-bg::before, .stars-bg::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 15%, rgba(255,220,150,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,220,150,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 25%, rgba(200,180,255,0.6) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 85% 75%, rgba(255,220,150,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 90%, rgba(200,180,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 70%, rgba(255,220,150,0.4) 0%, transparent 100%);
+      background-size: 400px 400px;
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+    .stars-bg::after {
+      background-size: 600px 600px;
+      animation-delay: -4s;
+      opacity: 0.6;
+    }
+    @keyframes twinkle {
+      0%   { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* ===== WRAPPER ===== */
+    .wrapper { position: relative; z-index: 1; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 80px;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,6,18,0.3) 0%, rgba(10,6,18,0.6) 60%, rgba(10,6,18,1) 100%);
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(180,130,60,0.2);
+      border: 1px solid rgba(212,175,55,0.5);
+      color: #d4af37;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      color: #f5e6c0;
+      text-shadow: 0 0 40px rgba(212,175,55,0.6), 0 2px 8px rgba(0,0,0,0.8);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: #d4af37; }
+
+    .hero-sub {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #c9b8e8;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #b8a8d0;
+      max-width: 580px;
+      margin: 0 auto 40px;
+      font-style: italic;
+    }
+
+    .price-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(180,130,60,0.1));
+      border: 2px solid rgba(212,175,55,0.6);
+      border-radius: 16px;
+      padding: 18px 40px;
+      margin-bottom: 36px;
+      box-shadow: 0 0 30px rgba(212,175,55,0.2);
+    }
+    .price-badge .price-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 4px;
+    }
+    .price-badge .price-amount {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 3rem;
+      color: #f5e6c0;
+      text-shadow: 0 0 20px rgba(212,175,55,0.5);
+      line-height: 1;
+    }
+    .price-badge .price-detail {
+      font-size: 0.85rem;
+      color: #9a8ab8;
+      margin-top: 4px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #d4af37, #b8860b, #d4af37);
+      background-size: 200% auto;
+      color: #0a0612;
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 18px 50px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(212,175,55,0.5), 0 4px 20px rgba(0,0,0,0.5);
+      transition: all 0.4s ease;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    .cta-btn:hover {
+      background-position: right center;
+      box-shadow: 0 0 50px rgba(212,175,55,0.8), 0 6px 30px rgba(0,0,0,0.6);
+      transform: translateY(-3px) scale(1.03);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 25px rgba(212,175,55,0.4), 0 4px 20px rgba(0,0,0,0.5); }
+      50%       { box-shadow: 0 0 50px rgba(212,175,55,0.75), 0 4px 20px rgba(0,0,0,0.5); }
+    }
+
+    .scroll-hint {
+      margin-top: 50px;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.5);
+      font-family: 'Cinzel', serif;
+    }
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(212,175,55,0.5), transparent);
+      margin: 10px auto 0;
+    }
+
+    /* ===== SECTION GÉNÉRIQUE ===== */
+    section { padding: 90px 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      color: #f5e6c0;
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .section-title span { color: #d4af37; }
+    .section-intro {
+      text-align: center;
+      color: #b8a8d0;
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto 55px;
+      font-style: italic;
+    }
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #d4af37, transparent);
+      margin: 20px auto 50px;
+    }
+
+    /* ===== SECTION PROMESSE ===== */
+    .promise-section { background: linear-gradient(to bottom, rgba(30,15,60,0.4), rgba(10,6,18,0)); }
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .promise-card {
+      background: linear-gradient(135deg, rgba(60,30,100,0.3), rgba(20,10,40,0.5));
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .promise-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,175,55,0.5);
+      box-shadow: 0 10px 40px rgba(212,175,55,0.1);
+    }
+    .promise-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .promise-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #d4af37;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .promise-card p { font-size: 0.92rem; color: #a898c0; line-height: 1.65; }
+
+    /* ===== SECTION CONTENU ===== */
+    .content-section { background: rgba(20,10,40,0.3); }
+    .content-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .content-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(60,30,100,0.2), rgba(20,10,40,0.4));
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 0.95rem;
+      color: #c8b8e0;
+      transition: border-color 0.3s;
+    }
+    .content-list li:hover { border-color: rgba(212,175,55,0.4); }
+    .content-list li .icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .content-list li strong { color: #f0e0b0; display: block; margin-bottom: 3px; font-family: 'Cinzel', serif; font-size: 0.9rem; }
+
+    /* ===== SECTION COMMENT ÇA MARCHE ===== */
+    .how-section { background: linear-gradient(to bottom, rgba(10,6,18,0), rgba(30,10,60,0.3), rgba(10,6,18,0)); }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .step {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 52px;
+      width: 2px;
+      height: calc(100% - 20px);
+      background: linear-gradient(to bottom, rgba(212,175,55,0.4), rgba(212,175,55,0.05));
+    }
+    .step-num {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4af37, #8b6914);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.1rem;
+      color: #0a0612;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(212,175,55,0.4);
+      z-index: 1;
+    }
+    .step-body { padding-bottom: 44px; }
+    .step-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: #d4af37;
+      margin-bottom: 6px;
+    }
+    .step-body p { color: #a898c0; font-size: 0.95rem; }
+
+    /* ===== SECTION AVIS ===== */
+    .reviews-section { background: rgba(20,10,40,0.3); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: linear-gradient(135deg, rgba(50,25,90,0.4), rgba(15,8,30,0.6));
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 16px;
+      padding: 30px 26px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(212,175,55,0.12);
+    }
+    .review-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      font-size: 4rem;
+      color: rgba(212,175,55,0.2);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .stars {
+      color: #d4af37;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+    .review-text {
+      font-size: 0.93rem;
+      color: #c0b0d8;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4af37, #6a3fa0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .reviewer-info .name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      color: #d4af37;
+    }
+    .reviewer-info .date {
+      font-size: 0.75rem;
+      color: #7060a0;
+    }
+
+    /* ===== SECTION GARANTIE ===== */
+    .guarantee-section {
+      background: linear-gradient(135deg, rgba(212,175,55,0.06), rgba(100,50,180,0.08));
+      border-top: 1px solid rgba(212,175,55,0.1);
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .guarantee-box {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .guarantee-icon { font-size: 3.5rem; margin-bottom: 20px; }
+    .guarantee-box h2 {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      color: #f5e6c0;
+      margin-bottom: 16px;
+    }
+    .guarantee-box p { color: #a898c0; font-size: 0.98rem; }
+
+    /* ===== SECTION FAQ ===== */
+    .faq-section {}
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item {
+      background: linear-gradient(135deg, rgba(50,25,90,0.3), rgba(15,8,30,0.5));
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: #e0d0f0;
+      transition: color 0.3s;
+    }
+    .faq-question:hover { color: #d4af37; }
+    .faq-question .faq-arrow {
+      color: #d4af37;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      padding: 0 24px;
+      color: #a898c0;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+
+    /* ===== SECTION CTA FINALE ===== */
+    .cta-section {
+      background: linear-gradient(to bottom, rgba(10,6,18,0), rgba(40,15,80,0.4), rgba(10,6,18,0));
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .cta-section h2 {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: #f5e6c0;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+    .cta-section h2 span { color: #d4af37; }
+    .cta-section p { color: #b0a0c8; font-size: 1.05rem; max-width: 560px; margin: 0 auto 40px; font-style: italic; }
+    .cta-sub {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: #6050a0;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid rgba(212,175,55,0.1);
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.3rem;
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+    footer p { font-size: 0.78rem; color: #5040a0; letter-spacing: 1px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .hero { padding: 80px 18px 70px; }
+      .cta-btn { padding: 16px 36px; font-size: 0.95rem; }
+      .price-badge .price-amount { font-size: 2.4rem; }
+      section { padding: 70px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<div class="wrapper">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <img src="hero_banner.jpg" alt="Le Regard du Destin" class="hero-img" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="badge-top">✦ Tirage Privé &amp; Confidentiel ✦</span>
+      <h1>Le Regard<br /><span>du Destin</span></h1>
+      <p class="hero-sub">Je mets des mots sur l'invisible</p>
+      <p class="hero-desc">Un tirage de voyance complet, livré en PDF, pour révéler ce que les astres ont écrit pour toi.</p>
+      <div class="price-badge">
+        <span class="price-label">Tirage complet</span>
+        <span class="price-amount">9 €</span>
+        <span class="price-detail">Livraison par e-mail · Format PDF</span>
+      </div>
+      <a href="#commander" class="cta-btn">✦ Je veux mon tirage ✦</a>
+      <div class="scroll-hint">Découvrir</div>
+    </div>
+  </header>
+
+  <!-- ===== PROMESSE ===== -->
+  <section class="promise-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-tag">✦ Ce que je t'offre ✦</span>
+        <h2 class="section-title">Une lecture <span>profonde &amp; personnelle</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-card">
+          <span class="promise-icon">🔮</span>
+          <h3>Tirage Complet</h3>
+          <p>Un tirage de voyance approfondi, entièrement dédié à ta situation et à ton chemin de vie.</p>
+        </div>
+        <div class="promise-card">
+          <span class="promise-icon">📜</span>
+          <h3>Livraison en PDF</h3>
+          <p>Ton tirage t'est envoyé par e-mail sous 24 à 48h, dans un document PDF soigné et lisible partout.</p>
+        </div>
+        <div class="promise-card">
+          <span class="promise-icon">🌙</span>
+          <h3>100 % Personnalisé</h3>
+          <p>Chaque mot est écrit pour toi. Pas de réponse générique : je lis ce que les cartes révèlent pour ta vie.</p>
+        </div>
+        <div class="promise-card">
+          <span class="promise-icon">🔒</span>
+          <h3>Strictement Confidentiel</h3>
+          <p>Ton tirage reste entre nous. Discrétion absolue et respect de ta vie privée à chaque étape.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENU DU TIRAGE ===== -->
+  <section class="content-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-tag">✦ Au programme ✦</span>
+        <h2 class="section-title">Ce que contient <span>ton tirage</span></h2>
+        <p class="section-intro">Un voyage au cœur de ton énergie présente, de tes blocages et de ce qui t'attend.</p>
+      </div>
+      <ul class="content-list">
+        <li>
+          <span class="icon">✨</span>
+          <div><strong>Ton énergie du moment</strong>Ce que tu traverses en ce moment, vu à travers les cartes.</div>
+        </li>
+        <li>
+          <span class="icon">💫</span>
+          <div><strong>Tes blocages &amp; opportunités</strong>Ce qui te retient et ce qui s'ouvre à toi.</div>
+        </li>
+        <li>
+          <span class="icon">❤️</span>
+          <div><strong>Amour &amp; relations</strong>L'état de ton cœur et les messages sur ta vie affective.</div>
+        </li>
+        <li>
+          <span class="icon">🌟</span>
+          <div><strong>Travail &amp; projets</strong>Ce que les cartes disent de ta voie professionnelle.</div>
+        </li>
+        <li>
+          <span class="icon">🔮</span>
+          <div><strong>Message de l'invisible</strong>Un message channelé, personnel, rien que pour toi.</div>
+        </li>
+        <li>
+          <span class="icon">🌙</span>
+          <div><strong>Conseil &amp; guidance</strong>L'action à prendre pour avancer dans la bonne direction.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== COMMENT ÇA MARCHE ===== -->
+  <section class="how-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-tag">✦ Simple &amp; rapide ✦</span>
+        <h2 class="section-title">Comment <span>ça marche ?</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Tu passes ta commande</h3>
+            <p>Règle ton tirage en toute sécurité pour 9€. Indique ta question ou le thème que tu souhaites explorer.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Je réalise ton tirage</h3>
+            <p>Je me connecte à ton énergie, je tire les cartes et je rédige ta lecture complète avec soin et précision.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Tu reçois ton PDF</h3>
+            <p>Ton tirage complet t'est envoyé par e-mail sous 24 à 48h, dans un document PDF détaillé et personnel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AVIS CLIENTS ===== -->
+  <section class="reviews-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-tag">✦ Elles ont sauté le pas ✦</span>
+        <h2 class="section-title">Ce qu'elles <span>en disent</span></h2>
+        <p class="section-intro">Des centaines de personnes ont déjà reçu leur tirage. Voici quelques-uns de leurs témoignages.</p>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">« Je n'y croyais pas vraiment au départ, mais le tirage m'a décrit ma situation avec une précision qui m'a coupé le souffle. Chaque mot résonnait. Merci du fond du cœur. »</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div class="reviewer-info">
+              <div class="name">Sabrina M.</div>
+              <div class="date">Il y a 3 jours</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">« Le PDF est magnifique et tellement détaillé ! Elle a vu exactement ce que je vivais en amour sans que je lui dise quoi que ce soit. Je recommande les yeux fermés. »</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">L</div>
+            <div class="reviewer-info">
+              <div class="name">Léa T.</div>
+              <div class="date">Il y a 1 semaine</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">« Pour 9€, c'est incroyable ce qu'on reçoit. Un vrai tirage complet, personnel, livré rapidement. J'ai pleuré en lisant tellement c'était juste. Je reviendrai ! »</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">C</div>
+            <div class="reviewer-info">
+              <div class="name">Camille R.</div>
+              <div class="date">Il y a 2 semaines</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">« Le message channelé m'a littéralement parlé à l'âme. Je traversais une période difficile et ce tirage m'a redonné espoir et clarté. Merci infiniment. »</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div class="reviewer-info">
+              <div class="name">Manon D.</div>
+              <div class="date">Il y a 3 semaines</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">« Rapide, précis, touchant. Elle a vu une situation que je n'avais mentionnée à personne. Le tirage sur mon travail s'est réalisé en moins d'un mois. Bluffant. »</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">A</div>
+            <div class="reviewer-info">
+              <div class="name">Anaïs V.</div>
+              <div class="date">Il y a 1 mois</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">« J'ai commandé pour ma sœur et moi. On a toutes les deux été bouleversées par la justesse des messages. C'est un cadeau magnifique à offrir aussi. »</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">J</div>
+            <div class="reviewer-info">
+              <div class="name">Julie &amp; Nora</div>
+              <div class="date">Il y a 1 mois</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GARANTIE ===== -->
+  <section class="guarantee-section">
+    <div class="container">
+      <div class="guarantee-box">
+        <div class="guarantee-icon">🌟</div>
+        <h2>Tirage réalisé avec intention &amp; bienveillance</h2>
+        <div class="divider"></div>
+        <p>Chaque tirage est réalisé dans un espace sacré, avec respect et sincérité. Je m'engage à te livrer une lecture honnête, profonde et bienveillante. Mon seul objectif : t'apporter clarté et lumière sur ton chemin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section">
+    <div class="container">
+      <div style="text-align:center;">
+        <span class="section-tag">✦ Questions fréquentes ✦</span>
+        <h2 class="section-title">Tu te <span>poses des questions ?</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Combien de temps pour recevoir mon tirage ?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">Tu reçois ton tirage complet en PDF par e-mail sous 24 à 48h après ta commande. En période de forte demande, ce délai peut aller jusqu'à 72h.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Dois-je poser une question précise ?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">Tu peux poser une question précise (amour, travail, famille…) ou simplement demander un tirage général sur ta vie. Dans tous les cas, je m'adapte à ton énergie du moment.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Comment se passe le paiement ?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">Le paiement est sécurisé et simple. Une fois le règlement effectué, tu m'envoies ton prénom, ta date de naissance et ta question (ou thème), et je me mets au travail.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Est-ce que le tirage est vraiment personnalisé ?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">Absolument. Chaque tirage est unique et réalisé spécifiquement pour toi. Je ne travaille pas avec des réponses pré-rédigées : chaque mot est écrit en lisant ton énergie et tes cartes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Mes informations sont-elles confidentielles ?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">Oui, à 100 %. Tes informations personnelles et le contenu de ton tirage restent strictement confidentiels. Je ne partage aucune donnée avec des tiers.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINALE ===== -->
+  <section class="cta-section" id="commander">
+    <div class="container">
+      <span class="section-tag">✦ Prête à découvrir ? ✦</span>
+      <h2>Ton avenir t'attend.<br /><span>Laisse les cartes parler.</span></h2>
+      <p>Pour seulement 9€, reçois un tirage complet, personnel et profond — directement dans ta boîte mail.</p>
+      <a href="mailto:contact@leregarddudestin.fr?subject=Commande%20Tirage%20Voyance%209%E2%82%AC" class="cta-btn">✦ Commander mon tirage — 9 € ✦</a>
+      <p class="cta-sub">✦ Livraison PDF par e-mail · 24 à 48h · Paiement sécurisé ✦</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">Le Regard du Destin</div>
+    <p>© 2025 — Tirage de voyance privé · Tous droits réservés</p>
+    <p style="margin-top:8px;">Les tirages sont réalisés à titre divertissant et de développement personnel. Ils ne remplacent pas un avis médical, juridique ou financier.</p>
+  </footer>
+
+</div>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
